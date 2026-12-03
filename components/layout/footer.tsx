@@ -36,9 +36,7 @@ const CONTACTS = [
  */
 export function Footer() {
   return (
-    <footer id="contact" className="relative isolate overflow-hidden bg-charcoal text-cream">
-      <div aria-hidden="true" className="hero-vignette pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0 opacity-40" />
+    <footer id="contact" className="section-dark relative isolate overflow-hidden text-cream">
 
       {/* pb adds the home-indicator/gesture-nav safe-area inset on top of
           the existing 5rem/6rem bottom padding — resolves to exactly the

@@ -10,9 +10,9 @@ import { trackEvent } from "@/lib/analytics";
 import { smoothScrollToId } from "@/lib/smooth-scroll";
 
 const navigation = [
-  { href: "#editing", label: "Editing" },
-  { href: "#about", label: "About" },
+  { href: "#editing", label: "Work" },
   { href: "#work", label: "AI Films" },
+  { href: "#about", label: "About" },
   { href: "#kids-universe", label: "Kids" },
   { href: "#contact", label: "Contact" },
   { href: "/mk-studio", label: "MK Studio" },
@@ -35,6 +35,21 @@ const PROJECT_URL = `https://wa.me/201010431278?text=${encodeURIComponent("Hi Mo
  * (charcoal ground, the same uppercase-tracked nav typography scaled up)
  * triggered by the hamburger button, which morphs into an X while it's open.
  */
+/** "Kids" in the nav, one playful colour per letter (each hops on hover). */
+const KIDS_COLORS = ["#ff5a5f", "#ffc93c", "#3ddc97", "#4cc9f0"];
+function NavLabel({ label }: { label: string }) {
+  if (label !== "Kids") return <>{label}</>;
+  return (
+    <span className="nav-kids" aria-label="Kids">
+      {label.split("").map((ch, i) => (
+        <span key={i} aria-hidden="true" style={{ color: KIDS_COLORS[i % KIDS_COLORS.length], animationDelay: `${i * 60}ms` }}>
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -182,11 +197,13 @@ export function Navbar() {
     trackEvent("whatsapp_click", { link_url: "https://wa.me/201010431278", location, cta: "start_project" });
   }
 
-  const isDarkGround = !isScrolled && !isMenuOpen;
+  // The home page is one dark screening room, so its bar stays dark when scrolled.
+  const darkScrolled = isScrolled && isHome;
+  const isDarkGround = (!isScrolled || darkScrolled) && !isMenuOpen;
   const logoTextClass = isDarkGround ? "text-cream" : "text-ink";
   const menuButtonClass = isMenuOpen
     ? "border-cream/40 text-cream"
-    : isScrolled
+    : isScrolled && !darkScrolled
       ? "border-ink/15 text-ink"
       : "border-cream/40 text-cream";
 
@@ -198,7 +215,9 @@ export function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-500 ease-out ${
         isMenuOpen
           ? "navbar-solid border-b border-transparent bg-charcoal"
-          : isScrolled
+          : darkScrolled
+            ? "navbar-transparent border-b border-cream/10 bg-charcoal/80 backdrop-blur-md"
+            : isScrolled
             ? "navbar-solid border-b border-ink/15 bg-cream/85 backdrop-blur-md"
             : "navbar-transparent border-b border-transparent bg-transparent"
       }`}
@@ -238,7 +257,7 @@ export function Navbar() {
               aria-current={isPageLink(item.href) && pathname === item.href ? "page" : undefined}
               className={`nav-link ${isActive(item.href) ? "text-signal" : ""}`}
             >
-              {item.label}
+              <NavLabel label={item.label} />
             </Link>
           ))}
         </nav>
@@ -350,7 +369,7 @@ export function Navbar() {
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span className="font-display text-[clamp(2.1rem,9vw,2.75rem)] leading-[1.05] tracking-[-0.02em]">
-                          {item.label}
+                          <NavLabel label={item.label} />
                         </span>
                       </Link>
                     </motion.div>

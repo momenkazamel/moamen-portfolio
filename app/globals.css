@@ -205,7 +205,7 @@ body {
 
 .navbar-transparent .nav-link:hover,
 .navbar-transparent .nav-link:focus-visible {
-  color: var(--signal);
+  color: var(--signal-lift);
 }
 
 .navbar-transparent .nav-cta {
@@ -978,4 +978,111 @@ button:hover > .edit-play {
 .studio-lamp {
   --signal: var(--signal-lift);
   --signal-rgb: var(--signal-lift-rgb);
+}
+
+/* ── Redesign 2026-12: one dark screening room ─────────────────────────── */
+.section-dark {
+  /* translucent: the page film runs behind every dark section */
+  background: color-mix(in srgb, var(--charcoal) 55%, transparent);
+  color: var(--cream);
+}
+
+.work-card-frame {
+  background: #171513;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(235, 232, 226, 0.08);
+  transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-card:hover .work-card-frame,
+.work-card:focus-visible .work-card-frame {
+  box-shadow: 0 0 0 1px rgba(var(--signal-lift-rgb), 0.9), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.work-card:focus-visible {
+  outline: none;
+}
+
+.work-card-shade {
+  background:
+    linear-gradient(180deg, rgba(13, 13, 12, 0.55) 0%, rgba(13, 13, 12, 0) 26%),
+    linear-gradient(0deg, rgba(13, 13, 12, 0.45) 0%, rgba(13, 13, 12, 0) 30%);
+  pointer-events: none;
+}
+
+.work-card-play {
+  background: rgba(13, 13, 12, 0.35);
+  transition: background 0.4s ease, border-color 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-card:hover .work-card-play,
+.work-card:focus-visible .work-card-play {
+  background: var(--signal-lift);
+  border-color: var(--signal-lift);
+  transform: scale(1.08);
+}
+
+.work-filter {
+  border: 1px solid rgba(235, 232, 226, 0.18);
+  border-radius: 9999px;
+  color: rgba(235, 232, 226, 0.7);
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+.work-filter:hover {
+  border-color: rgba(235, 232, 226, 0.5);
+  color: var(--cream);
+}
+.work-filter[aria-pressed="true"] {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--charcoal);
+}
+
+.work-filters,
+.ai-shelf {
+  scrollbar-width: none;
+}
+.work-filters::-webkit-scrollbar,
+.ai-shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-feature {
+  background: #171513;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(235, 232, 226, 0.1), 0 40px 90px -40px rgba(0, 0, 0, 0.9);
+}
+
+/* The film behind the home page: darker at the edges and at the bottom so
+   text and cards always sit on a calm field. */
+.page-backdrop-veil {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 40%, rgba(10, 9, 8, 0.35), rgba(10, 9, 8, 0.78) 100%),
+    linear-gradient(180deg, rgba(10, 9, 8, 0.2), rgba(10, 9, 8, 0.55));
+}
+
+/* Now showing: each new cut fades up from black. */
+.hero-feature-fade {
+  animation: hero-feature-in 0.7s ease-out both;
+}
+
+@keyframes hero-feature-in {
+  from { opacity: 0; }
+}
+
+.hero-next-icon {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-next:hover .hero-next-icon {
+  transform: rotate(180deg);
+}
+
+.nav-kids > span {
+  display: inline-block;
+}
+
+a:hover .nav-kids > span {
+  animation: nav-kids-hop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@keyframes nav-kids-hop {
+  50% { transform: translateY(-3px) rotate(-6deg); }
 }

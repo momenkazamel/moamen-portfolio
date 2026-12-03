@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { smoothScrollToId } from "@/lib/smooth-scroll";
-import { BackgroundVideo } from "@/components/ui/background-video";
+import { CinemaPlayer } from "@/components/home/cinema-player";
+import { editProjects } from "@/components/home/editing-data";
 import { useParallaxPointer } from "@/components/home/use-parallax-pointer";
 import { fadeUp, revealLine, staggerChildren, easeEditorial } from "@/components/home/hero.motion";
 import { motion } from "framer-motion";
@@ -15,7 +16,7 @@ import { motion } from "framer-motion";
  * narrow viewports instead of holding a flat, oversized value that can
  * wrap ("Stories worth" onto two lines) and clip inside the reveal mask.
  */
-const headlineSize = "text-[clamp(2.4rem,10.5vw,3.1rem)] sm:text-[clamp(3rem,7vw,4.5rem)] lg:text-[clamp(3.75rem,6.6vw,7rem)]";
+const headlineSize = "text-[clamp(2.4rem,10.5vw,3.1rem)] sm:text-[clamp(3rem,7vw,4.5rem)] lg:text-[clamp(3.2rem,4.7vw,5.6rem)]";
 
 const HERO_FACTS = [
   { value: "200+", label: "videos cut" },
@@ -32,38 +33,46 @@ export function Hero() {
   // at rest. Reduced-motion visitors never animate, so they start settled.
   const [line1Settled, setLine1Settled] = useState(() => prefersReducedMotion);
   const [line2Settled, setLine2Settled] = useState(() => prefersReducedMotion);
+  const [playerIndex, setPlayerIndex] = useState<number | null>(null);
+  // "Now showing": every piece of work, shuffled, one 8 s preview after
+  // another, forever. Starts on the first piece (same on server and client),
+  // then shuffles once mounted.
+  const [order, setOrder] = useState<number[]>(() => editProjects.map((_, i) => i));
+  const [slot, setSlot] = useState(0);
+  useEffect(() => {
+    const shuffled = editProjects.map((_, i) => i);
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- random order must only be picked on the client
+    setOrder(shuffled);
+  }, []);
+  const featuredIndex = order[slot % order.length];
+  const featured = editProjects[featuredIndex];
+  const portrait = featured.format === "portrait";
+  const nextShowing = () => setSlot((n) => n + 1);
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-charcoal text-cream"
+      className="section-dark relative isolate overflow-hidden text-cream"
       aria-labelledby="hero-title"
       onPointerMove={handlePointerMove}
       onPointerLeave={reset}
     >
-      <BackgroundVideo
-        mp4Src="/videos/hero-background.mp4"
-        webmSrc="/videos/hero-background.webm"
-        mobileMp4Src="/videos/hero-background-720.mp4"
-        mobileWebmSrc="/videos/hero-background-720.webm"
-        posterSrc="/images/hero-poster.jpg"
-      />
-      {/* Stronger scrim on phones (video detail matters less than text
-          legibility on a small screen); unchanged 60% from `lg:` up. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-charcoal/75 lg:bg-charcoal/60" />
       <motion.div
         aria-hidden="true"
         className="hero-glow pointer-events-none absolute -right-[20%] top-[4%] h-[43rem] w-[43rem] rounded-full"
         style={{ x: glow.x, y: glow.y }}
       />
-      <div aria-hidden="true" className="hero-vignette pointer-events-none absolute inset-0" />
-      <div className="hero-grain pointer-events-none absolute inset-0 opacity-50" />
 
       <motion.div
-        className="shell relative grid min-h-[90svh] content-center py-12 sm:min-h-[calc(100svh-4.75rem-150px)] sm:py-20 lg:min-h-[calc(100svh-5.75rem-150px)] lg:-translate-y-5 lg:py-24"
+        className="shell relative grid min-h-[90svh] content-center gap-12 pb-16 pt-28 sm:pt-32 lg:min-h-[100svh] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-20 lg:pt-32"
         initial={prefersReducedMotion ? false : "hidden"}
         animate="visible"
         variants={staggerChildren()}
       >
+        <div className="lg:col-span-6">
         <motion.p
           className="eyebrow hero-eyebrow mb-5 flex items-center gap-3 sm:mb-10 lg:mb-12"
           variants={fadeUp}
@@ -102,12 +111,14 @@ export function Hero() {
         </motion.h1>
 
         <motion.p
-          className="mt-8 max-w-xl text-[0.98rem] leading-7 text-cream/70 sm:mt-10 lg:mt-12 lg:text-lg lg:leading-8"
+          className="mt-7 max-w-xl text-[0.98rem] leading-7 text-cream/72 sm:mt-8 lg:text-[1.05rem] lg:leading-8"
           variants={fadeUp}
           transition={{ duration: 0.75, ease: easeEditorial }}
         >
-          I&apos;m Moamen Shawky Kazamel. I edit YouTube documentaries, real-estate series, courses and reels in Arabic and
-          English, with the motion graphics, captions and sound done in the same room.
+          I&apos;m Moamen Shawky Kazamel, a video editor specializing in YouTube documentaries, real estate series,
+          educational courses, and short-form content in both Arabic and English. I bring editing, motion graphics,
+          captions, and sound design together into one seamless post-production process, ensuring every piece feels
+          cohesive, intentional, and professionally crafted.
         </motion.p>
 
         <motion.dl
@@ -150,7 +161,77 @@ export function Hero() {
             </ArrowLink>
           </div>
         </motion.div>
+        </div>
+
+        <motion.figure
+          className="lg:col-span-6"
+          variants={fadeUp}
+          transition={{ duration: 0.9, ease: easeEditorial }}
+        >
+          <button
+            type="button"
+            onClick={() => setPlayerIndex(featuredIndex)}
+            aria-label={`Watch ${featured.title} with sound`}
+            className="hero-feature group relative block aspect-video w-full overflow-hidden"
+          >
+            {portrait ? (
+              <span
+                key={`bg-${featured.videoSrc}`}
+                aria-hidden="true"
+                className="hero-feature-fade absolute -inset-8 bg-cover bg-center opacity-50 blur-2xl"
+                style={{ backgroundImage: `url("${featured.posterSrc}")` }}
+              />
+            ) : null}
+            <video
+              key={featured.videoSrc}
+              src={featured.previewSrc ?? featured.videoSrc}
+              poster={featured.posterSrc}
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              onEnded={nextShowing}
+              onError={nextShowing}
+              aria-hidden="true"
+              tabIndex={-1}
+              className={`hero-feature-fade absolute inset-0 h-full w-full ${portrait ? "object-contain" : "object-cover"} transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]`}
+            />
+            <span aria-hidden="true" className="work-card-shade absolute inset-0" />
+            <span className="work-card-play timecode absolute bottom-4 right-4 flex items-center gap-2 rounded-full border border-cream/40 px-4 py-2.5 text-[0.66rem] uppercase tracking-[0.12em] text-cream backdrop-blur-md">
+              ▶ Watch with sound
+            </span>
+            <span className="timecode absolute left-4 top-4 flex items-center gap-2 text-[0.64rem] uppercase tracking-[0.14em] text-cream/80">
+              <span aria-hidden="true" className="rec-lamp" /> Now showing
+            </span>
+          </button>
+          <figcaption className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+            <span className="font-display min-w-0 truncate text-[1.05rem] text-cream sm:text-[1.25rem]">
+              {featured.title}
+            </span>
+            <button
+              type="button"
+              onClick={nextShowing}
+              aria-label="Show another cut"
+              className="hero-next timecode flex shrink-0 items-center gap-2 rounded-full border border-cream/30 px-4 py-2.5 text-[0.64rem] uppercase tracking-[0.12em] text-cream/85 transition-colors hover:border-[var(--signal-lift)] hover:text-cream"
+            >
+              Next cut
+              <span aria-hidden="true" className="hero-next-icon inline-block">↻</span>
+            </button>
+            <span className="timecode min-w-0 truncate text-right text-[0.62rem] uppercase tracking-[0.14em] text-cream/55">
+              {featured.category}
+            </span>
+          </figcaption>
+        </motion.figure>
       </motion.div>
+
+      {playerIndex !== null ? (
+        <CinemaPlayer
+          projects={editProjects}
+          index={playerIndex}
+          onIndexChange={setPlayerIndex}
+          onClose={() => setPlayerIndex(null)}
+        />
+      ) : null}
     </section>
   );
 }

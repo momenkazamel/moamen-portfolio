@@ -170,6 +170,22 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
             <span className="text-cream">{number}</span> / {String(total).padStart(2, "0")} · {project.category}
           </p>
           <h2 className="font-display mt-2 truncate text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight">{project.title}</h2>
+          {project.description ? (
+            <p className="mt-2 line-clamp-2 max-w-2xl text-[0.85rem] leading-6 text-cream/65 sm:text-[0.92rem]">
+              {project.description}
+            </p>
+          ) : null}
+          {project.linkUrl ? (
+            <a
+              href={project.linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("project_click", { project_title: project.title, project_category: project.category })}
+              className="timecode mt-3 inline-flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.12em] text-cream/75 underline-offset-4 hover:text-cream hover:underline"
+            >
+              {project.linkLabel ?? "Open original"} <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
         </div>
         <button
           ref={closeRef}

@@ -1,10 +1,11 @@
 import { Hero } from "@/components/home/hero";
-import { VideoEditing } from "@/components/home/video-editing";
-import { FeaturedWork } from "@/components/home/featured-work";
+import { WorkIndex } from "@/components/home/work-index";
+import { AiShelf } from "@/components/home/ai-shelf";
 import { KidsUniverse } from "@/components/home/kids-universe";
 import { About } from "@/components/home/about";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { PageBackdrop } from "@/components/home/page-backdrop";
 
 export default function Home() {
   return (
@@ -14,11 +15,12 @@ export default function Home() {
           rest of the page inert while the menu is open" behavior in
           Navbar doesn't accidentally disable the menu's own controls. */}
       <Navbar />
-      <main>
+      <PageBackdrop />
+      <main className="relative z-[1]">
         <Hero />
-        <VideoEditing />
+        <WorkIndex />
+        <AiShelf />
         <About />
-        <FeaturedWork />
         <KidsUniverse />
         <Footer />
       </main>
