@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { localePath, type Locale } from "@/lib/i18n";
+
 /**
  * Calm, cinematic transition between the playful "Kids Universe" showcase
  * and the more technical "Creative Stack" breakdown. Full-bleed environment
@@ -11,7 +14,25 @@
  * fallback in case the file is ever removed — with the real photo in
  * place, it's fully covered and invisible.
  */
-export function About() {
+const COPY = {
+  en: {
+    eyebrow: "Reel 02 · Who's cutting",
+    name: ["Moamen", "Shawky Kazamel."],
+    body: "Freelance video editor and AI filmmaker from Egypt. I've been cutting since 2021 for YouTube hosts, teachers, real-estate and interior brands, and agencies in more than ten countries. One editor from raw footage to final export, so the style stays consistent from episode one.",
+    role: "Video Editor · AI Filmmaker · Founder of MK Studio",
+    more: "More about me",
+  },
+  ar: {
+    eyebrow: "Reel 02 · من يقف خلف المونتاج",
+    name: ["مؤمن", "قزامل."],
+    body: "مونتير فيديو فريلانسر وصانع أفلام بالذكاء الاصطناعي من مصر. أعمل في المونتاج منذ 2021 مع مقدّمي يوتيوب ومدرّسين وشركات عقارات وتصميم داخلي ووكالات في أكثر من عشر دول. مونتير واحد من الخام إلى التسليم، ليبقى الأسلوب ثابتًا من أول حلقة.",
+    role: "مونتير فيديو · صانع أفلام AI · مؤسس MK Studio",
+    more: "المزيد عني",
+  },
+} as const;
+
+export function About({ locale = "en" }: { locale?: Locale }) {
+  const t = COPY[locale];
   return (
     <section id="about" className="relative isolate overflow-hidden bg-charcoal text-cream">
       <div
@@ -32,7 +53,7 @@ export function About() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(15,15,15,.64) 0%, rgba(15,15,15,.57) 35%, rgba(15,15,15,.32) 65%, rgba(15,15,15,.1) 100%)",
+            `linear-gradient(${locale === "ar" ? "270deg" : "90deg"}, rgba(15,15,15,.64) 0%, rgba(15,15,15,.57) 35%, rgba(15,15,15,.32) 65%, rgba(15,15,15,.1) 100%)`,
         }}
       />
 
@@ -48,22 +69,23 @@ export function About() {
             style={{ letterSpacing: "0.28em", fontWeight: 400 }}
           >
             <span aria-hidden="true" className="h-px w-11 bg-signal" />
-            Reel 02 · Who&apos;s cutting
+            {t.eyebrow}
           </p>
 
           <h2 className="font-display max-w-lg text-[clamp(1.9rem,3.75vw,3.2rem)] leading-[1.05] tracking-[-0.005em]">
-            <span className="block">Moamen</span>
-            <span className="block">Shawky Kazamel.</span>
+            <span className="block">{t.name[0]}</span>
+            <span className="block">{t.name[1]}</span>
           </h2>
 
           <p className="mt-5 max-w-[26rem] text-[0.95rem] leading-[1.75] text-cream/65 sm:mt-6 sm:max-w-[30rem] sm:text-[0.98rem] sm:leading-7 lg:text-lg lg:leading-8">
-            Video editor from Egypt. I&apos;ve been cutting since 2021 for YouTube hosts, teachers,
-            real-estate and interior brands, and agencies in more than ten countries. One editor from raw footage
-            to final export, so the style stays consistent from episode one.
+            {t.body}
           </p>
 
           <div className="mt-8 flex flex-col gap-2 sm:mt-10">
-            <p className="text-[0.68rem] font-normal uppercase tracking-[0.22em] text-cream/50">Video Editor</p>
+            <p className="text-[0.68rem] font-normal uppercase tracking-[0.22em] text-cream/50">{t.role}</p>
+            <Link href={localePath(locale, "/about")} className="text-link mt-4 self-start text-[0.95rem]">
+              {t.more}
+            </Link>
           </div>
         </div>
       </div>

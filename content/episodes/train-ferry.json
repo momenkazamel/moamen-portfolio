@@ -1,0 +1,69 @@
+{
+  "slug": "train-ferry",
+  "status": "published",
+  "series": "hekayat-masr-zaman",
+  "youtubeId": "9pcVJaWq6n0",
+  "publishedAt": "2026-11-27T19:09:23+00:00",
+  "durationSeconds": 61,
+  "thumbnail": "/images/episodes/train-ferry.jpg",
+  "videoLanguage": "ar",
+  "services": [
+    "documentary-video-production",
+    "ai-video-production"
+  ],
+  "related": [
+    "khufu-boat",
+    "ramses-statue"
+  ],
+  "tools": [
+    "Seedance",
+    "Seedream",
+    "Adobe Firefly",
+    "ElevenLabs (AI voice)",
+    "Remotion"
+  ],
+  "sources": [
+    {
+      "label": "Science Museum Group: drawing of the Nile bridge at Kafr el-Zayyat, Robert Stephenson",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co468537"
+    },
+    {
+      "label": "Wikipedia: Egyptian National Railways",
+      "url": "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+    },
+    {
+      "label": "Wikipedia: Ahmad Rifaat Pasha",
+      "url": "https://en.wikipedia.org/wiki/Ahmad_Rifaat_Pasha"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "The train that crossed the Nile on a ferry",
+      "metaTitle": "The Train That Crossed the Nile by Ferry | Hekayat Masr Zaman",
+      "description": "Before Egypt's first railway had a bridge at Kafr el-Zayyat, train cars crossed the Nile on an iron ferry. The story, its sources and how the episode was made.",
+      "summary": [
+        "Egypt's first railway ran from Alexandria towards Cairo. The engineer was Robert Stephenson, the first section reached Kafr el-Zayyat in 1854, and Cairo followed in 1856. Between the two stood the Rosetta branch of the Nile, with no bridge across it.",
+        "The answer was an iron ferry about 24 metres long that carried the train's cars over the water. In 1858 a special train carrying Prince Ahmad Rifaat, heir to Egypt's throne, fell from the ferry into the river and the prince drowned. The ferry was later replaced by a bridge with a swinging section, and the line finally ran without a break."
+      ],
+      "method": [
+        "The episode is drawn like an engineering blueprint: night blue, thin cream lines, and one bronze line for the rails. The line stops at the river every time the story does, and it only joins up when the bridge arrives.",
+        "Sources disagree about the length of the bridge and the year it was finished, so the script gives neither. The accident is shown with water and silence, with no staged death."
+      ],
+      "role": "Story selection, creative direction, AI scenes, editing and sound"
+    },
+    "ar": {
+      "title": "القطر اللي كان بيعدّي النيل على مركب",
+      "metaTitle": "القطر اللي كان بيعدّي النيل على مركب | حكايات مصر زمان",
+      "description": "قبل كوبري كفر الزيات، كانت عربيات أول سكة حديد في مصر تعبر النيل على عوّامة حديد. الحكاية ومصادرها وكيف صُنعت الحلقة.",
+      "summary": [
+        "امتدت أول سكة حديد في مصر من الإسكندرية في اتجاه القاهرة، ومهندسها الإنجليزي روبرت ستيفنسون. وصل أول جزء إلى كفر الزيات سنة 1854، ووصل الخط إلى القاهرة سنة 1856. وبين الجزأين كان فرع رشيد، من غير كوبري.",
+        "كان الحل عوّامة حديد طولها نحو 24 مترًا تنقل عربات القطار فوق الماء. وفي سنة 1858 سقط من العوّامة قطار خاص كان فيه الأمير أحمد رفعت، وريث الحكم، فغرق الأمير. وبعد ذلك حلّ محل العوّامة كوبري فيه جزء دوّار، فاتصل الخط أخيرًا."
+      ],
+      "method": [
+        "الحلقة مرسومة كمخطط هندسي: أزرق ليلي وخطوط كريمية رفيعة وخط برونزي واحد للقضبان. يقف الخط عند النهر كلما وقفت القصة، ولا يتصل إلا حين يظهر الكوبري.",
+        "تختلف المصادر في طول الكوبري وسنة اكتماله، فلم يذكر السكريبت أيًا منهما. أما الحادثة فظهرت بالماء والصمت من غير تمثيل مشهد الوفاة."
+      ],
+      "role": "اختيار الحكاية والإخراج ومشاهد الذكاء الاصطناعي والمونتاج والصوت"
+    }
+  }
+}

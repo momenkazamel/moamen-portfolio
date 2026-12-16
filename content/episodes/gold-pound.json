@@ -1,0 +1,63 @@
+{
+  "slug": "gold-pound",
+  "status": "published",
+  "series": "hekayat-masr-zaman",
+  "youtubeId": "NjnbzGfxD7Y",
+  "publishedAt": "2026-12-01T18:01:26+00:00",
+  "durationSeconds": 50,
+  "thumbnail": "/images/episodes/gold-pound.jpg",
+  "videoLanguage": "ar",
+  "services": [
+    "documentary-video-production",
+    "motion-graphics"
+  ],
+  "related": [
+    "train-ferry",
+    "khufu-boat"
+  ],
+  "tools": [
+    "Google Flow",
+    "ElevenLabs (AI voice)",
+    "Remotion"
+  ],
+  "sources": [
+    {
+      "label": "Central Bank of Egypt: history of banknotes (Arabic)",
+      "url": "https://www.cbe.org.eg/ar/banknote/banknote-issuance/banknote-history"
+    },
+    {
+      "label": "Australian War Memorial: National Bank of Egypt note, RELC02672",
+      "url": "https://www.awm.gov.au/collection/C1141385"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "The Egyptian pound that was a promise of gold",
+      "metaTitle": "When the Egyptian Pound Was a Promise of Gold | Hekayat Masr Zaman",
+      "description": "The National Bank of Egypt's first pound notes could be exchanged for gold, until a temporary order in August 1914. The story, sources and production notes.",
+      "summary": [
+        "The National Bank of Egypt was founded in 1898 and began issuing notes on 3 April 1899. Among them was the one-pound note with two camels, which carried a promise to pay the bearer on demand. The paper stood for gold you could ask for.",
+        "On 2 August 1914, as the First World War began, an order suspended the exchange for gold and made the notes legal tender. It was written as a temporary measure, until further notice. That temporary measure lasted for decades."
+      ],
+      "method": [
+        "The note in the episode is a real public-domain scan of an 1899 pound. Because the scan is small, it's shown as a printed object inside the frame and never blown up to full screen. The hands and paper around it are AI-generated and kept generic on purpose, so nobody mistakes them for the real note.",
+        "One tempting line was cut from the script: that the gold never came back. It couldn't be proven for every later period, so the episode says only what the sources support."
+      ],
+      "role": "Story selection, creative direction, AI scenes, editing and sound"
+    },
+    "ar": {
+      "title": "الجنيه اللي كان وعد بدهب",
+      "metaTitle": "الجنيه اللي كان وعد بدهب | حكايات مصر زمان",
+      "description": "كانت أول جنيهات البنك الأهلي المصري تُستبدل بالذهب، إلى أن صدر أمر مؤقت في أغسطس 1914. الحكاية ومصادرها وكيف صُنعت الحلقة.",
+      "summary": [
+        "تأسس البنك الأهلي المصري سنة 1898، وبدأ إصدار أوراق النقد في 3 أبريل 1899. ومنها الجنيه أبو جملين، وعليه وعد بالدفع لحامله عند الطلب. كانت الورقة تمثل ذهبًا يمكنك المطالبة به.",
+        "وفي 2 أغسطس 1914، مع بداية الحرب العالمية الأولى، صدر أمر أوقف الاستبدال بالذهب وجعل الأوراق وسيلة دفع قانونية. كُتب على أنه مؤقت، إلى حين صدور أمر آخر. واستمر هذا المؤقت عقودًا."
+      ],
+      "method": [
+        "الجنيه في الحلقة صورة حقيقية من الملكية العامة لورقة من سنة 1899. ولأن الصورة صغيرة، ظهرت كقطعة مطبوعة داخل الكادر ولم تُكبّر على الشاشة كلها. أما الأيدي والورق حولها فمولّدة بالذكاء الاصطناعي وعامة الشكل عن قصد، حتى لا يظنها أحد الورقة الأصلية.",
+        "حُذفت من السكريبت جملة مغرية تقول إن الذهب لم يعد أبدًا، لأن إثباتها لكل الفترات التالية غير ممكن. فاكتفت الحلقة بما تدعمه المصادر."
+      ],
+      "role": "اختيار الحكاية والإخراج ومشاهد الذكاء الاصطناعي والمونتاج والصوت"
+    }
+  }
+}

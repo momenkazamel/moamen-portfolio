@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * One film behind the whole home page. On desktop the video is tied to the
+ * One film behind the home page and the text pages. On desktop the video is tied to the
  * scroll: the top of the site is its first frame, the footer its last, so
  * reading the page plays the film. Touch screens (where seeking a video on
  * every scroll is unreliable) and reduced-motion visitors get a plain muted

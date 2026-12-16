@@ -6,22 +6,39 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MonogramMark } from "@/components/ui/monogram-mark";
 import { easeEditorial } from "@/components/home/hero.motion";
+import { useLocale } from "@/components/use-locale";
+import { localePath, otherLocalePath, type Locale } from "@/lib/i18n";
+import { whatsappLink } from "@/lib/seo/site";
 import { trackEvent } from "@/lib/analytics";
 import { smoothScrollToId } from "@/lib/smooth-scroll";
 
-const navigation = [
-  { href: "#editing", label: "Work" },
-  { href: "#work", label: "AI Films" },
-  { href: "#about", label: "About" },
-  { href: "#kids-universe", label: "Kids" },
-  { href: "#contact", label: "Contact" },
-  { href: "/mk-studio", label: "MK Studio" },
-];
+const NAVIGATION: Record<Locale, { href: string; label: string }[]> = {
+  en: [
+    { href: "#editing", label: "Work" },
+    { href: "/services", label: "Services" },
+    { href: "#work", label: "AI Films" },
+    { href: "#about", label: "About" },
+    { href: "#kids-universe", label: "Kids" },
+    { href: "#contact", label: "Contact" },
+    { href: "/mk-studio", label: "MK Studio" },
+  ],
+  ar: [
+    { href: "#editing", label: "الأعمال" },
+    { href: "/ar/services", label: "الخدمات" },
+    { href: "#work", label: "أفلام AI" },
+    { href: "#about", label: "عني" },
+    { href: "#kids-universe", label: "أطفال" },
+    { href: "#contact", label: "تواصل" },
+    { href: "/mk-studio", label: "MK Studio" },
+  ],
+};
+
+const COPY = {
+  en: { name: "Moamen Shawky Kazamel", role: "Video Editor", start: "Start a project", home: "Moamen Shawky Kazamel, home", menu: "Menu", open: "Open menu", close: "Close menu", primary: "Primary navigation", mobile: "Mobile navigation", other: "العربية", otherLang: "ar", message: "Hi Moamen, I'd like to start a project." },
+  ar: { name: "مؤمن قزامل", role: "مونتير فيديو", start: "ابدأ مشروعك", home: "مؤمن قزامل، الرئيسية", menu: "القائمة", open: "افتح القائمة", close: "أغلق القائمة", primary: "القائمة الرئيسية", mobile: "قائمة الموبايل", other: "English", otherLang: "en", message: "أهلًا مؤمن، أريد بدء مشروع فيديو." },
+} as const;
 
 const isPageLink = (href: string) => href.startsWith("/");
-
-// Header CTA: straight to WhatsApp with the brief started.
-const PROJECT_URL = `https://wa.me/201010431278?text=${encodeURIComponent("Hi Moamen, I'd like to start a project.")}`;
 
 /**
  * Fixed header — transparent over the hero, gaining a soft cream ground,
@@ -58,7 +75,13 @@ export function Navbar() {
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const locale = useLocale();
+  const t = COPY[locale];
+  const navigation = NAVIGATION[locale];
+  const homeHref = localePath(locale, "/");
+  const isHome = pathname === homeHref;
+  // Header CTA: straight to WhatsApp with the brief started.
+  const projectUrl = whatsappLink(t.message);
 
   useEffect(() => {
     function handleScroll() {
@@ -89,7 +112,7 @@ export function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [navigation]);
 
   // Lock body scroll while the fullscreen menu is open. Plain
   // `overflow: hidden` on <body> is well known not to actually stop touch
@@ -176,11 +199,11 @@ export function Navbar() {
   // Section links scroll in place on the home page; from any other page
   // (and for page links like /mk-studio) they navigate normally.
   function linkHref(href: string) {
-    return isPageLink(href) || isHome ? href : `/${href}`;
+    return isPageLink(href) || isHome ? href : `${homeHref}${href}`;
   }
 
   function isActive(href: string) {
-    return isPageLink(href) ? pathname === href : isHome && activeSection === href.slice(1);
+    return isPageLink(href) ? pathname === href || (href !== "/mk-studio" && pathname.startsWith(`${href}/`)) : isHome && activeSection === href.slice(1);
   }
 
   function handleNavClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
@@ -197,8 +220,9 @@ export function Navbar() {
     trackEvent("whatsapp_click", { link_url: "https://wa.me/201010431278", location, cta: "start_project" });
   }
 
-  // The home page is one dark screening room, so its bar stays dark when scrolled.
-  const darkScrolled = isScrolled && isHome;
+  // Every page but the privacy policy is a dark screening room, so the bar
+  // stays dark when scrolled.
+  const darkScrolled = isScrolled && pathname !== "/privacy";
   const isDarkGround = (!isScrolled || darkScrolled) && !isMenuOpen;
   const logoTextClass = isDarkGround ? "text-cream" : "text-ink";
   const menuButtonClass = isMenuOpen
@@ -224,8 +248,8 @@ export function Navbar() {
     >
       <div className="shell flex h-[4.75rem] items-center justify-between lg:h-[5.75rem]">
         <Link
-          href="/"
-          aria-label="Moamen Shawky Kazamel, home"
+          href={homeHref}
+          aria-label={t.home}
           aria-hidden={isMenuOpen}
           tabIndex={isMenuOpen ? -1 : undefined}
           className={`group flex items-center gap-4 transition-colors duration-500 ${logoTextClass} hover:opacity-70`}
@@ -236,19 +260,19 @@ export function Navbar() {
           <span aria-hidden="true" className="hidden h-8 w-px bg-signal/40 sm:block" />
           <span className="hidden flex-col gap-[6px] sm:flex">
             <span className="text-[0.64rem] font-medium uppercase leading-none tracking-[0.38em]">
-              Moamen Shawky Kazamel
+              {t.name}
             </span>
             <span
               className={`text-[0.56rem] font-medium uppercase leading-none tracking-[0.24em] ${
                 isDarkGround ? "text-cream/55" : "text-ink/45"
               }`}
             >
-              Video Editor
+              {t.role}
             </span>
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
+        <nav aria-label={t.primary} className="hidden items-center gap-5 lg:flex xl:gap-7">
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -260,16 +284,19 @@ export function Navbar() {
               <NavLabel label={item.label} />
             </Link>
           ))}
+          <a href={otherLocalePath(pathname)} hrefLang={t.otherLang} lang={t.otherLang} className="nav-link nav-lang">
+            {t.other}
+          </a>
         </nav>
 
         <Link
-          href={PROJECT_URL}
+          href={projectUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackStartProject("desktop")}
           className="nav-cta hidden items-center gap-2 lg:inline-flex"
         >
-          Start a project
+          {t.start}
           <span aria-hidden="true" className="text-[0.6rem]">
             ↗
           </span>
@@ -279,7 +306,7 @@ export function Navbar() {
         <button
           ref={toggleButtonRef}
           type="button"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={isMenuOpen ? t.close : t.open}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           onClick={() => setIsMenuOpen((open) => !open)}
@@ -311,7 +338,7 @@ export function Navbar() {
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile navigation menu"
+            aria-label={t.mobile}
             className="navbar-transparent fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-charcoal text-cream outline-none lg:hidden"
             style={{
               paddingTop: "calc(env(safe-area-inset-top) + 4.75rem)",
@@ -333,10 +360,10 @@ export function Navbar() {
                 beside each link echo the ghost numerals used in Featured
                 Work, tying the fullscreen menu back into the site's own
                 visual language. */}
-            <nav aria-label="Mobile navigation" className="shell relative flex flex-1 flex-col py-8">
+            <nav aria-label={t.mobile} className="shell relative flex flex-1 flex-col py-8">
               <p className="eyebrow hero-eyebrow mb-2 flex items-center gap-4">
                 <span aria-hidden="true" className="h-px w-8 bg-signal" />
-                Menu
+                {t.menu}
               </p>
 
               <div className="flex flex-1 flex-col justify-center gap-1">
@@ -387,20 +414,28 @@ export function Navbar() {
                 }}
               >
                 <Link
-                  href={PROJECT_URL}
+                  href={projectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => {
                     trackStartProject("mobile");
                     closeMenu();
                   }}
-                  className="nav-cta mt-8"
+                  className="nav-cta mt-8 inline-block"
                 >
-                  Start a project
+                  {t.start}
                   <span aria-hidden="true" className="text-[0.6rem]">
                     ↗
                   </span>
                 </Link>
+                <a
+                  href={otherLocalePath(pathname)}
+                  hrefLang={t.otherLang}
+                  lang={t.otherLang}
+                  className="text-link ms-6 inline-block py-3 text-[1rem]"
+                >
+                  {t.other}
+                </a>
               </motion.div>
             </nav>
           </motion.div>

@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // English and Arabic have separate root layouts (different <html lang/dir>),
+  // so the 404 for unmatched URLs is its own document: app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   images: {
     remotePatterns: [
       {
@@ -14,10 +17,10 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/admin": ["./lib/admin/pages/**"],
   },
-  // www → apex redirect is handled entirely by Vercel's domain settings
-  // (moamenkazamel.com set as primary, www redirecting to it) — a
-  // duplicate host-based redirect here caused ERR_TOO_MANY_REDIRECTS by
-  // fighting with Vercel's own redirect. Do not re-add it in code.
+  // The www/bare-domain redirect is handled entirely by Vercel's domain
+  // settings. Today the bare domain redirects to www, so www is the canonical
+  // host (SITE_URL in lib/seo/site.ts). Do not add a host redirect here: a
+  // duplicate one caused ERR_TOO_MANY_REDIRECTS before.
 };
 
 export default nextConfig;

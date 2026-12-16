@@ -1,0 +1,67 @@
+{
+  "slug": "ramses-statue",
+  "status": "published",
+  "series": "hekayat-masr-zaman",
+  "youtubeId": "ib4C58p9Y8o",
+  "publishedAt": "2026-12-12T18:05:27+00:00",
+  "durationSeconds": 82,
+  "thumbnail": "/images/episodes/ramses-statue.jpg",
+  "videoLanguage": "ar",
+  "services": [
+    "documentary-video-production",
+    "motion-graphics"
+  ],
+  "related": [
+    "khufu-boat",
+    "train-ferry"
+  ],
+  "tools": [
+    "Adobe After Effects",
+    "Google Earth Studio",
+    "News archive footage"
+  ],
+  "sources": [
+    {
+      "label": "NBC News / AP, 2006: the statue's move out of Cairo",
+      "url": "https://www.nbcnews.com/news/amp/wbna14508580"
+    },
+    {
+      "label": "National Geographic: moving the colossus of Ramses II",
+      "url": "https://www.nationalgeographic.com/history/article/colossus-ramses-statue-move-cairo-egypt-museum"
+    },
+    {
+      "label": "Wikipedia: Statue of Ramesses II",
+      "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "How Ramses walked out of Cairo standing up",
+      "metaTitle": "How the Ramses Statue Crossed Cairo Standing Up | Hekayat Masr Zaman",
+      "description": "In 2006 an 83-ton statue of Ramses II crossed Cairo upright, hanging inside a steel cage. The story, its sources and how the episode was made.",
+      "summary": [
+        "The statue of Ramses II was found at Mit Rahina in 1820, broken into six pieces. In 1955 it was assembled in front of Cairo's main station, and the square took his name. Fifty years of traffic, smoke and metro vibration followed.",
+        "In August 2006 it had to leave. The statue weighs 83 tons and stands 11 metres tall, and the engineers didn't lay it down. It hung upright inside a steel cage carried by two trucks, so it stayed level when the road sloped. The trip took ten hours. In 2018 it moved its last 400 metres into the Grand Egyptian Museum, where it now greets visitors. The square it left still carries its name."
+      ],
+      "method": [
+        "This one is built mostly on real footage: news archive of the 2006 and 2018 moves, plus an aerial approach to the square from Google Earth Studio.",
+        "The script leaves out what couldn't be confirmed, including who carried out the 2006 move, and uses the weight most sources agree on."
+      ],
+      "role": "Story selection, creative direction, editing and sound"
+    },
+    "ar": {
+      "title": "إزاي رمسيس مشي واقف من الميدان للمتحف؟",
+      "metaTitle": "إزاي رمسيس مشي واقف من الميدان للمتحف؟ | حكايات مصر زمان",
+      "description": "سنة 2006 عبر تمثال رمسيس الثاني القاهرة واقفًا ومعلّقًا داخل قفص حديد، ووزنه 83 طنًا. الحكاية ومصادرها وكيف صُنعت الحلقة.",
+      "summary": [
+        "وُجد تمثال رمسيس الثاني في ميت رهينة سنة 1820 مكسورًا ست قطع. وفي 1955 جُمع أمام محطة مصر، وأخذ الميدان اسمه. ثم جاءت خمسون سنة من الزحام والدخان واهتزاز المترو.",
+        "في أغسطس 2006 كان عليه أن يرحل. يزن التمثال 83 طنًا وطوله 11 مترًا، ولم يُنقل نائمًا، بل عُلّق واقفًا داخل قفص حديد فوق شاحنتين، فيبقى معتدلًا حين يميل الطريق. استغرقت الرحلة عشر ساعات. وفي 2018 قطع آخر 400 متر إلى المتحف المصري الكبير، حيث يستقبل الزوار اليوم. أما الميدان فما زال يحمل اسمه."
+      ],
+      "method": [
+        "تعتمد الحلقة في أغلبها على لقطات حقيقية: أرشيف إخباري لنقل 2006 و2018، ولقطة جوية للميدان من Google Earth Studio.",
+        "ترك السكريبت ما لم يتأكد، ومنه الجهة التي نفذت نقل 2006، واستخدم الوزن الذي تتفق عليه أغلب المصادر."
+      ],
+      "role": "اختيار الحكاية والإخراج والمونتاج والصوت"
+    }
+  }
+}

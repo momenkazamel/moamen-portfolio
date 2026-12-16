@@ -1,0 +1,70 @@
+{
+  "slug": "khufu-boat",
+  "status": "published",
+  "series": "hekayat-masr-zaman",
+  "youtubeId": "85XHB79auOk",
+  "publishedAt": "2026-12-05T19:25:51+00:00",
+  "durationSeconds": 68,
+  "thumbnail": "/images/episodes/khufu-boat.jpg",
+  "videoLanguage": "ar",
+  "services": [
+    "documentary-video-production",
+    "ai-video-production"
+  ],
+  "related": [
+    "ramses-statue",
+    "train-ferry"
+  ],
+  "tools": [
+    "Google Flow",
+    "Adobe After Effects"
+  ],
+  "sources": [
+    {
+      "label": "Grand Egyptian Museum: Khufu's Boats Museum",
+      "url": "https://gem.eg/collection/khufus-boats-museum/"
+    },
+    {
+      "label": "Abubakr and Mustafa: The Funerary Boat of Khufu (PDF, Harvard Giza Project)",
+      "url": "https://gizamedia.rc.fas.harvard.edu/documents/abubakr_fs_ricke.pdf"
+    },
+    {
+      "label": "Bibliotheca Alexandrina: archive of the restorer Ahmed Youssef",
+      "url": "https://www.bibalex.org/en/News/Details?DocumentID=35892"
+    },
+    {
+      "label": "State Information Service: Khufu's boat arrives at the GEM",
+      "url": "https://sis.gov.eg/en/media-center/news/khufus-boat-successfully-arrives-at-gem/"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "How Khufu's boat travelled on asphalt",
+      "metaTitle": "How Khufu's Boat Travelled by Road to the GEM | Hekayat Masr Zaman",
+      "description": "Found in 1,224 pieces beside the Great Pyramid and moved in one piece in 2021. The story of Khufu's boat, its sources and how the episode was made.",
+      "summary": [
+        "In 1954, workers clearing sand south of the Great Pyramid found a long pit covered with stone blocks. Under them lay a dismantled boat stacked in thirteen layers: 1,224 pieces of wood, the longest 23 metres and the smallest about 10 centimetres.",
+        "The restorer Ahmed Youssef photographed and drew every piece and recorded its layer, and used those drawings to work out where each one belonged. In 2021 the boat had to move to the Grand Egyptian Museum. Taking it apart again was a risk to the wood, so it was enclosed in a protective frame and driven there on a remote-controlled transporter. Found in 1,224 pieces, it arrived in one."
+      ],
+      "method": [
+        "The episode opens on its strangest picture, an ancient boat on a modern road, and spends the next minute earning the explanation.",
+        "Each line of the script has a source beside it in the production file. Some scenes are visual reconstructions and are labelled that way in the published post."
+      ],
+      "role": "Story selection, creative direction, AI scenes, editing and sound"
+    },
+    "ar": {
+      "title": "إزاي مركب خوفو مشيت على الأسفلت؟",
+      "metaTitle": "إزاي مركب خوفو مشيت على الأسفلت؟ | حكايات مصر زمان",
+      "description": "وُجدت 1224 قطعة بجوار الهرم الأكبر، ونُقلت قطعة واحدة سنة 2021. حكاية مركب خوفو ومصادرها وكيف صُنعت الحلقة.",
+      "summary": [
+        "سنة 1954، أثناء إزالة الرمال جنوب الهرم الأكبر، ظهرت حفرة طويلة مغطاة بكتل حجرية. تحتها مركب مفككة ومرصوصة في ثلاث عشرة طبقة: 1224 قطعة خشب، أطولها 23 مترًا وأصغرها نحو 10 سنتيمترات.",
+        "صوّر المرمم أحمد يوسف كل قطعة ورسمها وسجّل طبقتها، ومن الرسومات عرف مكان كل واحدة. وفي 2021 حان وقت نقلها إلى المتحف المصري الكبير. كان تفكيكها من جديد خطرًا على الخشب، فأُحيطت بهيكل يحميها ونُقلت على ناقلة بالتحكم عن بعد. وُجدت 1224 قطعة، ووصلت قطعة واحدة."
+      ],
+      "method": [
+        "تبدأ الحلقة بأغرب صورة فيها، مركب قديمة على طريق حديث، ثم تقضي الدقيقة التالية في الوصول إلى التفسير.",
+        "لكل جملة في السكريبت مصدر مكتوب بجوارها في ملف الإنتاج. وبعض المشاهد إعادة تخيّل بصرية، وهذا موضّح في المنشور."
+      ],
+      "role": "اختيار الحكاية والإخراج ومشاهد الذكاء الاصطناعي والمونتاج والصوت"
+    }
+  }
+}

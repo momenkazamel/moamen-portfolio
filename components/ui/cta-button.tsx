@@ -29,7 +29,7 @@ export function CtaButton({ children, className = "", external = false, onClick,
   return (
     <a className={`cta-button ${className}`} href={href} onClick={handleClick} {...externalProps} {...props}>
       <span>{children}</span>
-      <span aria-hidden="true" className="cta-arrow">
+      <span aria-hidden="true" className="cta-arrow flip-rtl">
         {external ? "↗" : "→"}
       </span>
     </a>
