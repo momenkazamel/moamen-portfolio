@@ -24,7 +24,76 @@ declare global {
 export function trackEvent(eventName: string, params?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
   if (typeof window.gtag !== "function") return;
-  window.gtag("event", eventName, params);
+  const isLead = LEAD_EVENTS.has(eventName);
+  window.gtag("event", eventName, isLead ? { lead_source: getLeadSource(), page_path: window.location.pathname, ...params } : params);
+}
+
+/**
+ * Events that mean someone moved towards hiring. They carry `lead_source`
+ * (register it as an event-scoped custom dimension in GA4). A click on
+ * WhatsApp is an intent, not a won client: real leads are logged in the
+ * weekly report, see docs/seo/SEO-WEEKLY-CHECKLIST.md.
+ */
+const LEAD_EVENTS = new Set(["whatsapp_click", "email_click", "brief_sent_to_whatsapp"]);
+
+const LEAD_SOURCE_KEY = "mk_lead_source";
+
+/** Known referrers, matched on the hostname (exact or subdomain). */
+const SOURCE_HOSTS: [string, string[]][] = [
+  ["chatgpt", ["chatgpt.com", "chat.openai.com"]],
+  ["gemini", ["gemini.google.com", "bard.google.com"]],
+  ["perplexity", ["perplexity.ai"]],
+  ["claude", ["claude.ai"]],
+  ["copilot", ["copilot.microsoft.com", "copilot.cloud.microsoft"]],
+  ["instagram", ["instagram.com"]],
+  ["facebook", ["facebook.com", "fb.com", "fb.me"]],
+  ["tiktok", ["tiktok.com"]],
+  ["youtube", ["youtube.com", "youtu.be"]],
+  ["linkedin", ["linkedin.com", "lnkd.in"]],
+  ["bing", ["bing.com"]],
+];
+
+/** "chatgpt", "google", "other:example.com", or "unknown" when nothing says. */
+export function classifySource(referrer: string, search: string, ownHost: string): string {
+  const utm = new URLSearchParams(search).get("utm_source")?.trim().toLowerCase();
+  const match = (host: string) =>
+    SOURCE_HOSTS.find(([, hosts]) => hosts.some((h) => host === h || host.endsWith(`.${h}`)))?.[0];
+  if (utm) {
+    return match(utm) ?? SOURCE_HOSTS.find(([name]) => name === utm)?.[0] ?? `utm:${utm.slice(0, 40)}`;
+  }
+  let host = "";
+  try {
+    host = new URL(referrer).hostname.toLowerCase();
+  } catch {
+    return "unknown"; // direct visit, app, or a browser that hides the referrer
+  }
+  const bare = (h: string) => h.replace(/^www\./, "");
+  if (bare(host) === bare(ownHost)) return "unknown";
+  const known = match(host);
+  if (known) return known;
+  if (/(^|\.)google\.[a-z.]+$/.test(host)) return "google";
+  return `other:${host}`;
+}
+
+/** First page of the visit decides the source; later pages keep it. */
+export function rememberLeadSource() {
+  try {
+    if (sessionStorage.getItem(LEAD_SOURCE_KEY)) return;
+    sessionStorage.setItem(
+      LEAD_SOURCE_KEY,
+      classifySource(document.referrer, window.location.search, window.location.hostname),
+    );
+  } catch {
+    // storage blocked: the event just says "unknown"
+  }
+}
+
+function getLeadSource() {
+  try {
+    return sessionStorage.getItem(LEAD_SOURCE_KEY) ?? "unknown";
+  } catch {
+    return "unknown";
+  }
 }
 
 type LeadEvent = { name: string; params: Record<string, unknown> };

@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { MonogramMark } from "@/components/ui/monogram-mark";
-import { easeEditorial } from "@/components/home/hero.motion";
 import { trackEvent } from "@/lib/analytics";
 
 const HANDLE = "@mk.studio.creative";
@@ -13,7 +12,7 @@ const SOCIALS = [
   { label: "TikTok", value: HANDLE, href: "https://www.tiktok.com/@mk.studio.creative" },
   { label: "Facebook", value: "MK Studio", href: "https://www.facebook.com/profile.php?id=61596304396125" },
   { label: "YouTube", value: "MK Studio", href: "https://www.youtube.com/channel/UCEk7Y9s6b9DxNE6snqK7usQ" },
-  { label: "moamenkazamel.com", value: "Portfolio", href: "https://moamenkazamel.com" },
+  { label: "moamenkazamel.com", value: "Portfolio", href: "https://www.moamenkazamel.com" },
 ];
 
 const WHATSAPP = "https://wa.me/201010431278?text=";
@@ -40,12 +39,8 @@ const SERVICES = [
  * line, spaced with flex so the gaps shrink on short screens.
  */
 export function StudioPage() {
-  const reduce = useReducedMotion();
-  const rise = (delay: number) => ({
-    initial: reduce ? { opacity: 1 } : { opacity: 0, y: 14 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: reduce ? 0.01 : 0.6, delay: reduce ? 0 : delay, ease: easeEditorial },
-  });
+  // Same rise as before, run by CSS so it doesn't wait for the scripts.
+  const rise = (delay: number) => ({ style: { animationDelay: `${delay}s`, animationDuration: "0.6s" } });
 
   return (
     <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-charcoal text-cream">
@@ -56,7 +51,7 @@ export function StudioPage() {
       <div className="shell relative flex flex-1 flex-col pt-[calc(env(safe-area-inset-top)+5rem)] pb-[calc(1.25rem+env(safe-area-inset-bottom))] lg:pt-[6.5rem] lg:pb-6">
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-[clamp(1rem,3svh,2.5rem)]">
           {/* Header */}
-          <motion.div {...rise(0.05)}>
+          <div className="hero-in" {...rise(0.05)}>
             <p className="eyebrow hero-eyebrow flex items-center gap-3">
               <span aria-hidden="true" className="rec-lamp studio-lamp" />
               MK Studio · Cairo
@@ -65,12 +60,15 @@ export function StudioPage() {
               MK <span className="text-burgundy-metal studio-metal">Studio.</span>
             </h1>
             <p className="mt-3 max-w-md text-[0.92rem] leading-6 text-cream/55 lg:text-base lg:leading-7">
-              Stories from Egypt&apos;s past and ideas worth watching. New episodes every week.
+              Stories from Egypt&apos;s past and ideas worth watching, by video editor Moamen Kazamel. New episodes every week.{" "}
+              <Link href="/mk-studio/episodes" className="text-link whitespace-nowrap">
+                Episodes and sources
+              </Link>
             </p>
-          </motion.div>
+          </div>
 
           {/* Socials */}
-          <motion.ul {...rise(0.15)} className="border-t border-cream/10" aria-label="MK Studio social accounts">
+          <ul {...rise(0.15)} className="hero-in border-t border-cream/10" aria-label="MK Studio social accounts">
             {SOCIALS.map((item, i) => (
               <li key={item.label} className="border-b border-cream/10">
                 <a
@@ -93,10 +91,10 @@ export function StudioPage() {
                 </a>
               </li>
             ))}
-          </motion.ul>
+          </ul>
 
           {/* Hire the studio */}
-          <motion.div {...rise(0.25)}>
+          <div className="hero-in" {...rise(0.25)}>
             <p className="eyebrow hero-eyebrow">Work with the studio</p>
             <div className="mt-3 grid grid-cols-2 gap-3">
               {SERVICES.map((service) => (
@@ -105,7 +103,10 @@ export function StudioPage() {
                   href={service.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent(service.event, { link_url: "https://wa.me/201010431278" })}
+                  onClick={() => {
+                    trackEvent(service.event, { link_url: "https://wa.me/201010431278" });
+                    trackEvent("whatsapp_click", { link_url: "https://wa.me/201010431278", location: "mk_studio", cta: service.event });
+                  }}
                   className="studio-cta group flex items-end justify-between gap-2 border border-[var(--signal-lift)] px-4 py-[clamp(0.75rem,1.8svh,1.1rem)] transition-colors duration-300 hover:bg-[var(--signal-lift)] focus-visible:bg-[var(--signal-lift)] sm:px-6"
                 >
                   <span className="flex flex-col gap-1">
@@ -120,7 +121,7 @@ export function StudioPage() {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <a

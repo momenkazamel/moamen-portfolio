@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { projects } from "@/components/home/work-data";
+import { useLocale } from "@/components/use-locale";
+import { localizeEdits } from "@/lib/content/work-ar";
 import type { EditProject } from "@/components/home/editing-data";
 import { CinemaPlayer } from "@/components/home/cinema-player";
 import { WorkCard } from "@/components/home/work-card";
@@ -11,12 +13,29 @@ import { WorkCard } from "@/components/home/work-card";
  * shorts. Swipes sideways on phones, a four-up grid on desktop. Same
  * screening room as the client work (silent: these loops have no audio).
  */
+const COPY = {
+  en: {
+    eyebrow: "Side work",
+    title: "AI films.",
+    intro: "Personal shorts: the footage is generated, the story, pacing and sound are cut by hand.",
+    link: "Watch on Instagram",
+  },
+  ar: {
+    eyebrow: "أعمال جانبية",
+    title: "أفلام الذكاء الاصطناعي.",
+    intro: "أفلام قصيرة: اللقطات مولّدة بالذكاء الاصطناعي، أما القصة والإيقاع والصوت فمونتاج يدوي.",
+    link: "شاهد على إنستجرام",
+  },
+} as const;
+
 export function AiShelf() {
+  const locale = useLocale();
+  const t = COPY[locale];
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const films = useMemo<EditProject[]>(
     () =>
-      projects
+      localizeEdits(projects
         .filter((p) => p.videoSrc)
         .map((p) => ({
           title: p.title,
@@ -30,9 +49,9 @@ export function AiShelf() {
           previewSrc: (p.videoSrc as string).replace("/videos/ai/", "/videos/ai/preview/"),
           posterSrc: p.posterSrc ?? "",
           linkUrl: p.reelUrl,
-          linkLabel: p.reelLinkLabel ?? "Watch on Instagram",
-        })),
-    [],
+          linkLabel: locale === "ar" ? t.link : (p.reelLinkLabel ?? t.link),
+        })), locale),
+    [locale, t],
   );
 
   return (
@@ -42,14 +61,14 @@ export function AiShelf() {
           <div>
             <p className="eyebrow hero-eyebrow mb-5 flex items-center gap-3">
               <span aria-hidden="true" />
-              Side work
+              {t.eyebrow}
             </p>
             <h2 id="ai-title" className="font-display text-[clamp(2.2rem,4.6vw,3.8rem)] uppercase leading-[0.9] text-cream">
-              AI films.
+              {t.title}
             </h2>
           </div>
-          <p className="max-w-md text-[0.98rem] leading-7 text-cream/65 lg:text-right">
-            Personal shorts: the footage is generated, the story, pacing and sound are cut by hand.
+          <p className="max-w-md text-[0.98rem] leading-7 text-cream/65 lg:text-end">
+            {t.intro}
           </p>
         </div>
 

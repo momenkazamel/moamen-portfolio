@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import type { EditProject } from "@/components/home/editing-data";
 import { easeEditorial } from "@/components/home/hero.motion";
+import { useLocale } from "@/components/use-locale";
 import { trackEvent } from "@/lib/analytics";
 
 const FPS = 25;
@@ -18,6 +19,11 @@ function toTimecode(seconds: number) {
   const mm = Math.floor(totalFrames / FPS / 60);
   return [mm, ss, ff].map((n) => String(n).padStart(2, "0")).join(":");
 }
+
+const LABELS = {
+  en: { player: "video player", prev: "Previous cut", next: "Next cut", play: "Play", pause: "Pause", seek: "Seek", mute: "Mute", unmute: "Unmute", full: "Fullscreen" },
+  ar: { player: "مشغّل الفيديو", prev: "العمل السابق", next: "العمل التالي", play: "تشغيل", pause: "إيقاف مؤقت", seek: "تقديم", mute: "كتم الصوت", unmute: "تشغيل الصوت", full: "ملء الشاشة" },
+} as const;
 
 type CinemaPlayerProps = {
   projects: EditProject[];
@@ -36,6 +42,7 @@ type CinemaPlayerProps = {
  * cut, M mute, F fullscreen, Esc close.
  */
 export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent = false }: CinemaPlayerProps) {
+  const l = LABELS[useLocale()];
   const project = projects[index];
   const total = projects.length;
   const isPortrait = project.format === "portrait";
@@ -151,7 +158,7 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={`${project.title}, video player`}
+      aria-label={`${project.title}, ${l.player}`}
       className={`fixed inset-0 z-[80] flex flex-col bg-[#060606] text-cream ${idle ? "cursor-none" : ""}`}
       initial={prefersReducedMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -202,7 +209,7 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
         <button
           type="button"
           onClick={() => go(-1)}
-          aria-label="Previous cut"
+          aria-label={l.prev}
           className={`cinema-nav left-4 hidden lg:flex xl:left-10 ${fadeControls}`}
         >
           <span aria-hidden="true">←</span>
@@ -245,7 +252,7 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
             <button
               type="button"
               onClick={togglePlay}
-              aria-label="Play"
+              aria-label={l.play}
               className="absolute inset-0 flex items-center justify-center bg-black/25"
             >
               <span className="edit-play flex h-16 w-16 items-center justify-center rounded-full border border-cream/70 sm:h-20 sm:w-20">
@@ -260,7 +267,7 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
         <button
           type="button"
           onClick={() => go(1)}
-          aria-label="Next cut"
+          aria-label={l.next}
           className={`cinema-nav right-4 hidden lg:flex xl:right-10 ${fadeControls}`}
         >
           <span aria-hidden="true">→</span>
@@ -274,7 +281,7 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
         <div
           role="slider"
           tabIndex={0}
-          aria-label="Seek"
+          aria-label={l.seek}
           aria-valuemin={0}
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(time)}
@@ -308,7 +315,7 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
             <button
               type="button"
               onClick={togglePlay}
-              aria-label={playing ? "Pause" : "Play"}
+              aria-label={playing ? l.pause : l.play}
               className="cinema-ctl"
             >
               {playing ? (
@@ -330,17 +337,17 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
           </div>
 
           <div className="flex items-center gap-2 sm:gap-4">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous cut" className="cinema-ctl lg:hidden">
+            <button type="button" onClick={() => go(-1)} aria-label={l.prev} className="cinema-ctl lg:hidden">
               <span aria-hidden="true">←</span>
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next cut" className="cinema-ctl lg:hidden">
+            <button type="button" onClick={() => go(1)} aria-label={l.next} className="cinema-ctl lg:hidden">
               <span aria-hidden="true">→</span>
             </button>
             {silent ? null : (
               <button
                 type="button"
                 onClick={toggleMute}
-                aria-label={muted ? "Unmute" : "Mute"}
+                aria-label={muted ? l.unmute : l.mute}
                 className="cinema-ctl timecode whitespace-nowrap text-[0.66rem] uppercase"
               >
                 {muted ? "Sound off" : "Sound on"}
@@ -349,7 +356,7 @@ export function CinemaPlayer({ projects, index, onIndexChange, onClose, silent =
             <button
               type="button"
               onClick={toggleFullscreen}
-              aria-label="Fullscreen"
+              aria-label={l.full}
               className="cinema-ctl hidden sm:flex"
             >
               <svg viewBox="0 0 14 14" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.4">

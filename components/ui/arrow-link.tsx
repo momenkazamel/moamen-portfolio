@@ -57,7 +57,7 @@ export function ArrowLink({ children, className = "", external = false, ...props
         <span>{children}</span>
         <span
           aria-hidden="true"
-          className={`text-base leading-none transition-transform duration-300 ease-out ${
+          className={`flip-rtl text-base leading-none transition-transform duration-300 ease-out ${
             external ? "group-hover:-translate-y-0.5 group-hover:translate-x-1" : "group-hover:translate-x-1.5"
           }`}
         >

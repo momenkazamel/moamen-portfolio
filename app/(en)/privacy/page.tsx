@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Navbar } from "@/components/layout/navbar";
 
 const TITLE = "Privacy Policy · MK Studio";
@@ -9,13 +10,13 @@ const UPDATED = "10 December 2026";
 const EMAIL = "momenkazamel@gmail.com";
 const WHATSAPP_LINE = "+20 15 0831 3201";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  locale: "en",
+  path: "/privacy",
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/privacy" },
-  openGraph: { url: "/privacy", title: TITLE, description: DESCRIPTION },
-  twitter: { title: TITLE, description: DESCRIPTION },
-};
+  paired: false,
+});
 
 const SECTIONS: { id?: string; title: string; body: React.ReactNode }[] = [
   {

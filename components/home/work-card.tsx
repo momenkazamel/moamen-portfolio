@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { EditProject } from "@/components/home/editing-data";
+import { useLocale } from "@/components/use-locale";
 
 type WorkCardProps = {
   project: EditProject;
@@ -19,6 +20,7 @@ type WorkCardProps = {
  * cropped. Clicking opens the screening room with sound.
  */
 export function WorkCard({ project, number, onOpen, frame = "wide" }: WorkCardProps) {
+  const locale = useLocale();
   const cardRef = useRef<HTMLButtonElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(false);
@@ -62,8 +64,8 @@ export function WorkCard({ project, number, onOpen, frame = "wide" }: WorkCardPr
       onMouseLeave={() => canHover && setActive(false)}
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
-      aria-label={`Watch ${project.title} with sound`}
-      className="work-card group block w-full text-left"
+      aria-label={locale === "ar" ? `شاهد ${project.title}` : `Watch ${project.title} with sound`}
+      className="work-card group block w-full text-start"
     >
       <span
         className={`work-card-frame relative block overflow-hidden ${frame === "tall" ? "aspect-[9/16]" : "aspect-[16/10]"}`}
@@ -79,7 +81,7 @@ export function WorkCard({ project, number, onOpen, frame = "wide" }: WorkCardPr
         {/* eslint-disable-next-line @next/next/no-img-element -- static poster, sized by CSS */}
         <img
           src={project.posterSrc}
-          alt=""
+          alt={`${project.title}: ${project.category.toLowerCase()}`}
           loading="lazy"
           decoding="async"
           className={`absolute inset-0 h-full w-full ${pillarbox ? "object-contain" : "object-cover"} transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}

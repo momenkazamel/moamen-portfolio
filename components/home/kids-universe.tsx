@@ -1,4 +1,5 @@
 import { CtaButton } from "@/components/ui/cta-button";
+import type { Locale } from "@/lib/i18n";
 import { LazyBackgroundVideo } from "@/components/ui/lazy-background-video";
 
 const YOUTUBE_URL = "https://www.youtube.com/@AiBrushForKids";
@@ -13,7 +14,25 @@ const YOUTUBE_URL = "https://www.youtube.com/@AiBrushForKids";
  * block set off to the right against generous negative space on the left,
  * on the same dark charcoal ground as the hero for visual continuity.
  */
-export function KidsUniverse() {
+const COPY = {
+  en: {
+    eyebrow: "Reel 04 · Kids",
+    title: "Kids Universe.",
+    kind: "Educational animation",
+    body: "Songs, characters and short lessons for children, edited for the AiBrush for Kids YouTube channel.",
+    cta: "Watch the channel",
+  },
+  ar: {
+    eyebrow: "Reel 04 · أطفال",
+    title: "عالم الأطفال.",
+    kind: "رسوم متحركة تعليمية",
+    body: "أغانٍ وشخصيات ودروس قصيرة للأطفال، من مونتاجي لقناة AiBrush for Kids على يوتيوب.",
+    cta: "شاهد القناة",
+  },
+} as const;
+
+export function KidsUniverse({ locale = "en" }: { locale?: Locale }) {
+  const t = COPY[locale];
   return (
     <section
       id="kids-universe"
@@ -31,26 +50,26 @@ export function KidsUniverse() {
         <div className="lg:col-span-5 lg:col-start-8">
           <p className="eyebrow hero-eyebrow mb-6 flex items-center gap-4">
             <span aria-hidden="true" className="h-px w-11 bg-signal" />
-            Reel 04 · Kids
+            {t.eyebrow}
           </p>
 
           <h2
             id="kids-universe-title"
             className="font-display max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.05] tracking-[-0.005em]"
           >
-            Kids Universe.
+            {t.title}
           </h2>
 
           <p className="mt-4 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-signal">
-            Educational animation
+            {t.kind}
           </p>
 
           <p className="mt-6 max-w-md text-[0.98rem] leading-7 text-cream/65 lg:text-lg lg:leading-8">
-            Songs, characters and short lessons for children, edited for the AiBrush for Kids YouTube channel.
+            {t.body}
           </p>
 
           <CtaButton href={YOUTUBE_URL} external className="mt-9">
-            Watch the channel
+            {t.cta}
           </CtaButton>
         </div>
       </div>
