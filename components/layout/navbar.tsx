@@ -217,7 +217,7 @@ export function Navbar() {
   }
 
   function trackStartProject(location: "desktop" | "mobile") {
-    trackEvent("whatsapp_click", { link_url: "https://wa.me/201010431278", location, cta: "start_project" });
+    trackEvent("whatsapp_click", { link_url: "https://wa.me/201508313201", location, cta: "start_project" });
   }
 
   // Every page but the privacy policy is a dark screening room, so the bar

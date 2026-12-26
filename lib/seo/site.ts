@@ -12,7 +12,7 @@ export const PERSON_NAME = "Moamen Kazamel";
 export const PERSON_FULL_NAME = "Moamen Shawky Kazamel";
 export const PERSON_NAME_AR = "مؤمن قزامل";
 export const EMAIL = "momenkazamel@gmail.com";
-export const WHATSAPP_NUMBER = "201010431278";
+export const WHATSAPP_NUMBER = "201508313201";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const LINKEDIN_URL = "https://www.linkedin.com/in/moamen-kazamel-352144346/";
 

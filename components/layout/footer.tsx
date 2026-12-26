@@ -58,12 +58,12 @@ const COPY = {
 
 const EMAIL = "momenkazamel@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/moamen-kazamel-352144346/";
-const WHATSAPP_URL = "https://wa.me/201010431278";
+const WHATSAPP_URL = "https://wa.me/201508313201";
 const RESUME_URL = "/documents/Moamen_Kazamel_CV.pdf";
 
 /** Contact rows, most direct first. */
 const CONTACTS = [
-  { label: "WhatsApp", value: "+20 101 043 1278", note: "Fastest reply", href: WHATSAPP_URL },
+  { label: "WhatsApp", value: "+20 150 831 3201", note: "Fastest reply", href: WHATSAPP_URL },
   { label: "Email", value: EMAIL, note: "Briefs & files", href: `mailto:${EMAIL}` },
   { label: "LinkedIn", value: "in/moamen-kazamel", note: "Profile", href: LINKEDIN_URL },
   { label: "Resume", value: "Download PDF", note: "2026", href: RESUME_URL },
